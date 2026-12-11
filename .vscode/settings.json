@@ -1,0 +1,37 @@
+{
+  // ---------- Go ----------
+  "go.toolsManagement.autoUpdate": true,
+  "go.testFlags": ["-race", "-count=1", "-v"],   // тесты из редактора — сразу с детектором гонок
+  "go.testTimeout": "60s",
+  "go.coverOnSingleTest": true,
+  "go.coverageDecorator": { "type": "gutter" },
+  "go.lintTool": "staticcheck",
+  "go.lintOnSave": "package",
+  "gopls": {
+    "formatting.gofumpt": true,                  // строже gofmt
+    "ui.semanticTokens": true,
+    "ui.diagnostic.staticcheck": true,
+    "ui.inlayhint.hints": {
+      "parameterNames": true,
+      "compositeLiteralFields": true
+    }
+  },
+  "[go]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": { "source.organizeImports": "explicit" },
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "[go.mod]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": { "source.organizeImports": "explicit" }
+  },
+
+  // ---------- Файлы проекта ----------
+  "files.exclude": { "public": true },
+  "search.exclude": { "public": true, "**/go.sum": true },
+  "files.associations": { "*.md": "markdown" },
+  "yaml.schemas": {
+    "kubernetes": "deploy/k8s/*.yaml"
+  }
+}

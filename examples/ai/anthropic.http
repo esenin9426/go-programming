@@ -1,0 +1,26 @@
+# Прямой запрос к Messages API — удобно, чтобы попробовать промпт
+# до того, как писать Go-код. Ключ берётся из переменной окружения,
+# в файле его нет: перед запуском VS Code выполните export ANTHROPIC_API_KEY=...
+
+POST https://api.anthropic.com/v1/messages
+x-api-key: {{$processEnv ANTHROPIC_API_KEY}}
+anthropic-version: 2023-06-01
+content-type: application/json
+
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 300,
+  "messages": [
+    {"role": "user", "content": "Объясни context.Context в Go в трёх предложениях."}
+  ]
+}
+
+### Локальная модель через Ollama
+POST http://localhost:11434/api/chat
+Content-Type: application/json
+
+{
+  "model": "llama3.2",
+  "stream": false,
+  "messages": [{"role": "user", "content": "Привет! Что такое горутина?"}]
+}

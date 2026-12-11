@@ -1,0 +1,24 @@
+{
+  // Dev Container: весь курс в контейнере с нужной версией Go и инструментами.
+  // VS Code: ⇧⌘P → «Dev Containers: Reopen in Container».
+  "name": "go-course",
+  "image": "mcr.microsoft.com/devcontainers/go:1",
+  // go.mod требует свежий Go — нужная версия тулчейна скачается сама (GOTOOLCHAIN=auto)
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {}
+  },
+  "forwardPorts": [8080, 8081],
+  "postCreateCommand": "go mod download",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "usernamehw.errorlens",
+        "humao.rest-client",
+        "ms-azuretools.vscode-containers",
+        "ms-kubernetes-tools.vscode-kubernetes-tools"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Dependabot раз в неделю открывает pull request'ы с обновлениями.
+# CI проверяет каждый из них, поэтому безопасные обновления можно сливать сразу.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Все golang.org/x/* — одним PR: они обычно обновляются вместе.
+      golang-x:
+        patterns: ["golang.org/x/*"]
+  - package-ecosystem: gomod
+    directory: /exercises
+    schedule:
+      interval: monthly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

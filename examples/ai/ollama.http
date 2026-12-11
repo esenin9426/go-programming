@@ -1,0 +1,63 @@
+# Запросы к локальной Qwen через Ollama. Откройте в VS Code с расширением
+# REST Client и нажмите «Send Request» над запросом.
+# Перед этим: ollama pull qwen3.5:4b && ollama pull qwen3-embedding:0.6b
+
+@base = http://localhost:11434/v1
+@model = qwen3.5:4b
+
+### Какие модели скачаны
+GET {{base}}/models
+
+### Обычный запрос
+POST {{base}}/chat/completions
+Content-Type: application/json
+
+{
+  "model": "{{model}}",
+  "reasoning_effort": "none",
+  "messages": [
+    {"role": "system", "content": "Ты наставник по Go. Отвечай только на русском, кратко."},
+    {"role": "user", "content": "Чем буферизованный канал отличается от небуферизованного?"}
+  ]
+}
+
+### Ответ с «размышлениями» (поле reasoning)
+POST {{base}}/chat/completions
+Content-Type: application/json
+
+{
+  "model": "{{model}}",
+  "reasoning_effort": "low",
+  "messages": [{"role": "user", "content": "Сколько будет 17*23? Ответь числом."}]
+}
+
+### Вызов инструмента (tool calling)
+POST {{base}}/chat/completions
+Content-Type: application/json
+
+{
+  "model": "{{model}}",
+  "reasoning_effort": "none",
+  "messages": [{"role": "user", "content": "Какая погода в Казани?"}],
+  "tools": [{
+    "type": "function",
+    "function": {
+      "name": "get_weather",
+      "description": "Текущая погода в городе",
+      "parameters": {
+        "type": "object",
+        "properties": {"city": {"type": "string"}},
+        "required": ["city"]
+      }
+    }
+  }]
+}
+
+### Эмбеддинги
+POST {{base}}/embeddings
+Content-Type: application/json
+
+{
+  "model": "qwen3-embedding:0.6b",
+  "input": ["горутина", "goroutine", "кошка"]
+}

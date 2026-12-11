@@ -1,0 +1,21 @@
+{{template "header" .}}
+<h1>{{.Title}}</h1>
+{{with .Flash}}<p class="flash">{{.}}</p>{{end}}
+
+<form method="post" action="/entries">
+  <label>Имя <input name="name" value="{{.Form.Name}}" maxlength="40" required></label>
+  {{with .Errors.name}}<p class="error">{{.}}</p>{{end}}
+  <label>Сообщение <textarea name="text" maxlength="500" required>{{.Form.Text}}</textarea></label>
+  {{with .Errors.text}}<p class="error">{{.}}</p>{{end}}
+  <button>Отправить</button>
+</form>
+
+{{range .Entries}}
+  <article>
+    <b>{{.Name}}</b> <time>{{date .At}}</time>
+    <p>{{.Text}}</p>
+  </article>
+{{else}}
+  <p>Записей пока нет — будьте первым.</p>
+{{end}}
+{{template "footer" .}}

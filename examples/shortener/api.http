@@ -1,0 +1,25 @@
+# Запросы к сокращателю ссылок. Откройте файл в VS Code с расширением
+# REST Client и нажмите «Send Request» над нужным запросом (или ⌥⌘R).
+# Сервис: F5 → «Сокращатель ссылок» (порт 8081).
+
+@host = http://localhost:8081
+
+### Создать короткую ссылку
+# @name create
+POST {{host}}/api/links
+Content-Type: application/json
+
+{"url": "https://go.dev/doc/effective_go"}
+
+### Перейти по ней (код берётся из ответа предыдущего запроса)
+# @no-redirect
+GET {{host}}/{{create.response.body.$.code}}
+
+### Ошибка валидации: не http(s)
+POST {{host}}/api/links
+Content-Type: application/json
+
+{"url": "ftp://example.com"}
+
+### Пробы Kubernetes
+GET {{host}}/readyz

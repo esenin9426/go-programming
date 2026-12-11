@@ -1,0 +1,59 @@
+# Локальная инфраструктура курса:
+#   docker compose up -d            — поднять всё
+#   docker compose up -d postgres   — только PostgreSQL
+services:
+  shortener:
+    build: .
+    ports: ["8081:8080"]
+    environment:
+      ADDR: ":8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: pgvector/pgvector:pg17   # PostgreSQL + расширение pgvector для AI-модуля
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 3s
+      retries: 10
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    environment:
+      CLICKHOUSE_USER: app
+      CLICKHOUSE_PASSWORD: app
+    ports: ["8123:8123", "9000:9000"]
+    volumes: [chdata:/var/lib/clickhouse]
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+
+  # Локальные LLM (модуль 6). Запускается только с профилем ai:
+  #   docker compose --profile ai up -d ollama
+  #   docker compose exec ollama ollama pull qwen3.5:4b
+  #   docker compose exec ollama ollama pull qwen3-embedding:0.6b
+  # На Mac контейнер не видит GPU (Metal), поэтому там быстрее нативный Ollama
+  # с ollama.com — тогда этот сервис не запускайте: оба займут порт 11434.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+    environment:
+      OLLAMA_KEEP_ALIVE: "30m"   # держать модель в памяти между запросами
+    # Для NVIDIA GPU на Linux раскомментируйте:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+volumes:
+  pgdata:
+  chdata:
+  ollama:

@@ -1,0 +1,10 @@
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+nav, footer { color: #666; font-size: 14px; }
+form { display: grid; gap: .5rem; margin: 1rem 0 2rem; }
+input, textarea { width: 100%; padding: .4rem; font: inherit; box-sizing: border-box; }
+textarea { min-height: 5rem; }
+button { justify-self: start; padding: .4rem 1rem; }
+article { border-top: 1px solid #eee; padding: .5rem 0; }
+time { color: #888; font-size: 13px; }
+.flash { background: #e6f4ea; padding: .5rem; border-radius: 4px; }
+.error { color: #b00020; margin: 0; }

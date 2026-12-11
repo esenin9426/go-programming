@@ -1,0 +1,58 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5 на любом main.go — запустить пакет текущего файла под отладчиком
+      "name": "Запустить текущий пакет",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${fileDirname}"
+    },
+    {
+      "name": "Сайт курса (serve)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/site",
+      "args": ["serve", "-addr", ":8080"]
+    },
+    {
+      "name": "Сокращатель ссылок",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/examples/shortener",
+      "env": { "ADDR": ":8081" }
+    },
+    {
+      // Нужен запущенный Ollama и модель: ollama pull qwen3.5:4b.
+      // Другая модель или облачный сервер — поменяйте env (ключи держите в .env, он в .gitignore).
+      "name": "AI-агент",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/examples/ai/agent",
+      "env": {
+        "LLM_BASE_URL": "http://localhost:11434/v1",
+        "LLM_MODEL": "qwen3.5:4b"
+      },
+      "args": ["Сколько будет 17*23 и какая погода в Казани?"]
+    },
+    {
+      "name": "Тесты пакета текущего файла",
+      "type": "go",
+      "request": "launch",
+      "mode": "test",
+      "program": "${fileDirname}"
+    },
+    {
+      // Подключиться к уже запущенному процессу (выбор из списка)
+      "name": "Подключиться к процессу",
+      "type": "go",
+      "request": "attach",
+      "mode": "local",
+      "processId": "${command:pickGoProcess}"
+    }
+  ]
+}

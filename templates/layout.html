@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if .Page.Module}}{{.Page.Title}} · {{end}}Go: от основ до AI-платформы</title>
+{{with .Page.Description}}<meta name="description" content="{{.}}">{{end}}
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/chroma.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" hidden>
+<header class="topbar">
+  <label for="nav-toggle" class="burger" aria-label="Меню">☰</label>
+  <a href="/" class="brand"><span class="gopher">ʕ◔ϖ◔ʔ</span> Go: от основ до AI-платформы</a>
+  <span class="progress" id="progress"></span>
+</header>
+<div class="wrap">
+<nav class="sidebar">
+  <input type="search" id="filter" placeholder="Поиск по урокам…" autocomplete="off">
+  {{$cur := .Page}}
+  {{range .Site.Modules}}
+  <div class="module{{if eq $cur.Module .}} open{{end}}">
+    <a class="module-title{{if eq $cur.URL .URL}} active{{end}}" href="{{.URL}}" data-url="{{.URL}}">{{.Title}}</a>
+    <ul>
+    {{range .Pages}}
+      <li><a href="{{.URL}}" data-url="{{.URL}}" class="{{if eq $cur.URL .URL}}active{{end}}">{{.Title}}</a></li>
+    {{end}}
+    </ul>
+  </div>
+  {{end}}
+</nav>
+<main class="content">
+  {{if .Page.Module}}<div class="crumbs"><a href="/">Курс</a> / <a href="{{.Page.Module.URL}}">{{.Page.Module.Title}}</a></div>{{end}}
+  {{if and .Page.Title .Page.Module}}<h1>{{.Page.Title}}</h1>{{end}}
+  <article>{{.Page.Body}}</article>
+  {{if .Page.Module}}
+  <label class="done"><input type="checkbox" id="done" data-url="{{.Page.URL}}"> Урок пройден</label>
+  {{end}}
+  <nav class="pager">
+    {{with .Page.Prev}}<a class="prev" href="{{.URL}}">← {{.Title}}</a>{{else}}<span></span>{{end}}
+    {{with .Page.Next}}<a class="next" href="{{.URL}}">{{.Title}} →</a>{{end}}
+  </nav>
+</main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

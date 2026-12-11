@@ -1,0 +1,61 @@
+# kubectl apply -f deploy/k8s/shortener.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shortener
+  labels: { app: shortener }
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: shortener }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }   # обновление без простоя
+  template:
+    metadata:
+      labels: { app: shortener }
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: shortener
+          image: shortener:dev            # kind load docker-image shortener:dev
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: http, containerPort: 8080 }]
+          env:
+            - name: ADDR
+              value: ":8080"
+            - name: GOMEMLIMIT             # мягкий лимит памяти для GC
+              valueFrom:
+                resourceFieldRef: { resource: limits.memory }
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits:   { memory: 128Mi }
+          livenessProbe:
+            httpGet: { path: /livez, port: http }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 3
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shortener
+spec:
+  selector: { app: shortener }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: shortener
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: shortener }
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }

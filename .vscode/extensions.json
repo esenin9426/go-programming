@@ -1,0 +1,17 @@
+{
+  // VS Code предложит установить эти расширения при открытии проекта.
+  "recommendations": [
+    "golang.go",                          // Go: gopls, отладчик Delve, тесты
+    "usernamehw.errorlens",               // ошибки прямо в строке кода
+    "eamodio.gitlens",                    // история и авторство строк
+    "humao.rest-client",                  // HTTP-запросы из .http-файлов (модули 3, 6)
+    "cweijan.vscode-database-client2",    // PostgreSQL и ClickHouse (модуль 4)
+    "ms-azuretools.vscode-containers",    // Container Tools: Dockerfile, compose (модуль 5)
+    "docker.docker",                      // Docker DX: проверки Dockerfile
+    "ms-vscode-remote.remote-containers", // Dev Containers
+    "ms-kubernetes-tools.vscode-kubernetes-tools", // кластер, манифесты, логи (модуль 5)
+    "redhat.vscode-yaml",                 // YAML со схемами Kubernetes и compose
+    "bufbuild.vscode-buf",                // Protobuf (урок gRPC)
+    "anthropic.claude-code"               // Claude Code (модуль 6)
+  ]
+}

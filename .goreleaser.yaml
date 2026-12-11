@@ -1,0 +1,67 @@
+# GoReleaser v2: https://goreleaser.com/customization/
+# Пробная сборка без публикации: goreleaser release --snapshot --clean
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./examples/tools/... ./problems/tools/...
+
+builds:
+  - id: dupfind
+    main: ./examples/tools/dupfind
+    binary: dupfind
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags: ["-s -w"]
+    mod_timestamp: "{{ .CommitTimestamp }}" # воспроизводимая сборка
+  - id: version
+    main: ./examples/tools/version
+    binary: version
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags: ["-s -w -X main.version={{ .Version }}"]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  use: github
+  groups:
+    - title: Новое
+      regexp: '^.*?feat(\(.+\))??!?:.+$'
+      order: 0
+    - title: Исправления
+      regexp: '^.*?fix(\(.+\))??!?:.+$'
+      order: 1
+    - title: Прочее
+      order: 999
+  filters:
+    exclude: ["^docs:", "^test:", "^chore:", "^ci:"]
+
+dockers_v2:
+  - ids: [dupfind]
+    images: ["ghcr.io/{{ .Env.GITHUB_REPOSITORY_OWNER }}/dupfind"]
+    tags: ["{{ .Version }}", "latest"]
+    platforms: [linux/amd64, linux/arm64]
+    dockerfile: examples/tools/dupfind/Dockerfile
+    labels:
+      org.opencontainers.image.source: "{{ .GitURL }}"
+      org.opencontainers.image.version: "{{ .Version }}"
+
+release:
+  draft: false
+  prerelease: auto # v1.2.0-rc.1 помечается как предварительный релиз

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>WebSocket-чат на Go</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+  #log { border: 1px solid #ddd; height: 320px; overflow-y: auto; padding: .5rem; }
+  #log p { margin: .2rem 0; } .from { font-weight: 600; } .sys { color: #888; }
+  form { display: flex; gap: .5rem; margin-top: .5rem; } input { flex: 1; padding: .4rem; font: inherit; }
+</style>
+</head>
+<body>
+<h1>WebSocket-чат</h1>
+<div id="log"></div>
+<form id="f"><input id="text" autocomplete="off" placeholder="Сообщение…" autofocus><button>Отправить</button></form>
+<script>
+const name = prompt("Ваше имя?") || "аноним";
+const proto = location.protocol === "https:" ? "wss" : "ws";
+const ws = new WebSocket(`${proto}://${location.host}/ws?name=${encodeURIComponent(name)}`);
+const log = document.getElementById("log");
+
+ws.onmessage = (e) => {
+  const m = JSON.parse(e.data);
+  const p = document.createElement("p");
+  if (m.from === "сервер") { p.className = "sys"; p.textContent = m.text; }
+  else {
+    const b = document.createElement("span"); b.className = "from"; b.textContent = m.from + ": ";
+    p.append(b, document.createTextNode(m.text)); // textContent — никакого HTML от других пользователей
+  }
+  log.append(p); log.scrollTop = log.scrollHeight;
+};
+ws.onclose = () => log.insertAdjacentHTML("beforeend", '<p class="sys">соединение закрыто</p>');
+
+document.getElementById("f").onsubmit = (e) => {
+  e.preventDefault();
+  const input = document.getElementById("text");
+  if (input.value) ws.send(JSON.stringify({ text: input.value }));
+  input.value = "";
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+# Проверки на каждый push в main и на каждый pull request.
+# Разбор этого файла по строкам — в модуле 9 курса: /github/actions/
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # кнопка «Run workflow» во вкладке Actions
+
+# GITHUB_TOKEN получает только право читать код. Задачам, которым нужно
+# больше, права выдаются точечно.
+permissions:
+  contents: read
+
+# Новый push в ту же ветку отменяет ещё идущую проверку старого коммита.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: golangci-lint (курс)
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.16.0
+      - name: golangci-lint (эталонные решения упражнений)
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.16.0
+          working-directory: exercises
+          args: --config ../.golangci.yml --build-tags solution
+      - name: go.mod и go.sum в порядке
+        run: go mod tidy -diff
+
+  test:
+    runs-on: ubuntu-latest
+    # Настоящий PostgreSQL для интеграционных тестов (без PG_DSN они пропускаются).
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U app"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PG_DSN: postgres://app:app@localhost:5432/app?sslmode=disable
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Тесты с детектором гонок и покрытием
+        run: go test -race -count=1 -coverprofile=cover.out ./...
+      - name: Порог покрытия
+        run: go run ./cmd/covergate -min 45 cover.out
+      - name: Эталонные решения упражнений
+        working-directory: exercises
+        run: go test -race -count=1 -tags solution ./...
+      - name: Короткий фаззинг
+        run: go test -run '^$' -fuzz FuzzValidIPAddress -fuzztime 20s ./problems/network/validip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: cover.out
+          retention-days: 7
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Сборка сайта и проверка внутренних ссылок
+        run: go run ./cmd/site check
+
+  vuln:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: golang/govulncheck-action@v1
+        with:
+          go-version-file: go.mod

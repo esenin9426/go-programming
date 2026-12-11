@@ -1,0 +1,4 @@
+.git
+public
+*.md
+!content/**/*.md

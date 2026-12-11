@@ -1,0 +1,58 @@
+{
+  // Terminal → Run Task… (или ⇧⌘P → «Tasks: Run Task»)
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Все тесты (-race)",
+      "type": "shell",
+      "command": "go test -race -count=1 ./...",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$go"]
+    },
+    {
+      "label": "Упражнения: проверить все",
+      "type": "shell",
+      "command": "go run ./cmd/check",
+      "problemMatcher": []
+    },
+    {
+      "label": "Упражнения: проверить открытое",
+      "detail": "запустите, когда открыт exercise.go нужного упражнения",
+      "type": "shell",
+      "command": "go run ./cmd/check ${relativeFileDirname}",
+      "problemMatcher": ["$go"]
+    },
+    {
+      "label": "Сайт: serve",
+      "type": "shell",
+      "command": "go run ./cmd/site serve",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Сайт: build",
+      "type": "shell",
+      "command": "go run ./cmd/site build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$go"]
+    },
+    {
+      "label": "Инфраструктура: up",
+      "type": "shell",
+      "command": "docker compose up -d postgres clickhouse",
+      "problemMatcher": []
+    },
+    {
+      "label": "Инфраструктура: down",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    },
+    {
+      "label": "AI: скачать модели Qwen",
+      "type": "shell",
+      "command": "ollama pull qwen3.5:4b && ollama pull qwen3-embedding:0.6b",
+      "problemMatcher": []
+    }
+  ]
+}
