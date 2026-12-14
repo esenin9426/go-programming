@@ -20,7 +20,7 @@ description: Практический курс по языку Go на русс�
 <a href="/github/"><b>9. GitHub и CI/CD</b><span>Версии модулей, GitHub Actions, линтеры и покрытие, релизы, защита репозитория, деплой</span></a>
 <a href="/devops/"><b>10. Docker и Kubernetes</b><span>Образы, compose, манифесты, пробы, graceful shutdown</span></a>
 <a href="/performance/"><b>11. Производительность</b><span>Бенчмарки, pprof, память и GC, трассировка, PGO</span></a>
-<a href="/ai/"><b>12. AI на Go</b><span>Локальные модели Qwen, стриминг, инструменты, эмбеддинги, RAG</span></a>
+<a href="/ai/"><b>12. AI на Go</b><span>Локальные модели Qwen, стриминг, инструменты, эмбеддинги, RAG, harness агента</span></a>
 <a href="/project/"><b>13. Итоговый проект</b><span>Собираем свою AI-платформу</span></a>
 <a href="/interview/"><b>14. Подготовка к собеседованию</b><span>Вопросы для backend и AI-инженеров, «что выведет код»</span></a>
 </div>
