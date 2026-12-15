@@ -65,3 +65,9 @@ dockers_v2:
 release:
   draft: false
   prerelease: auto # v1.2.0-rc.1 помечается как предварительный релиз
+
+# SBOM — список всех модулей в каждом архиве (формат SPDX, файл рядом с
+# архивом в релизе). Создаёт syft; в workflow он ставится шагом
+# anchore/sbom-action/download-syft. Зачем — модуль 9, «Цепочка поставки».
+sboms:
+  - artifacts: archive

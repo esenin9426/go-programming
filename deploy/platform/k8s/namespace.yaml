@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aiplatform
+  labels:
+    # Pod Security Standards: запрет привилегированных контейнеров и root.
+    pod-security.kubernetes.io/enforce: restricted

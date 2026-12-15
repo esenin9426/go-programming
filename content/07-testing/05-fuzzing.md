@@ -64,7 +64,7 @@ go test -run '^$' -fuzz FuzzRoundTrip -fuzztime 30s ./rle   # генерация
 
 @include problems/testing/minstack/solution_test.go
 
-Так проверяют кэши (против прямого вызова), парсеры (против `encoding/json` или `net/url`), SIMD-код (против простого цикла), собственный `semver` (против `golang.org/x/mod/semver`, как в [модуле 10](/github/practice/#сравнение-версий)).
+Так проверяют кэши (против прямого вызова), парсеры (против `encoding/json` или `net/url`), SIMD-код (против простого цикла), собственный `semver` (против `golang.org/x/mod/semver`, как в [модуле 12](/github/practice/#сравнение-версий)).
 
 ### Генерация валидных входов
 

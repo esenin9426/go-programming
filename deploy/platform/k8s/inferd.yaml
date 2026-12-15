@@ -1,0 +1,70 @@
+# Сервис инференса (модуль 10). gRPC на 9090.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inferd
+  labels: { app: inferd }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: inferd }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: inferd }
+    spec:
+      # Больше, чем 20 с GracefulStop в inferd: идущие стримы успеют закончиться.
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: inferd
+          image: aiplatform/inferd
+          args: ["-model", "llm", "-trace", "otlp"]
+          ports:
+            - { name: grpc, containerPort: 9090 }
+          env:
+            - name: INFERENCE_API_KEYS
+              valueFrom: { secretKeyRef: { name: inference-key, key: INFERENCE_API_KEY } }
+            - { name: LLM_BASE_URL, value: "http://vllm.models.svc:8000/v1" } # сервер модели в кластере
+            - { name: LLM_MODEL, value: "qwen2.5:7b" }
+            - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.observability.svc:4317" }
+            - { name: GOMEMLIMIT, valueFrom: { resourceFieldRef: { resource: limits.memory } } }
+          readinessProbe:
+            grpc: { port: 9090 } # стандартный grpc.health.v1
+            periodSeconds: 5
+          livenessProbe:
+            grpc: { port: 9090 }
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+---
+# Headless: DNS отдаёт адреса всех подов, и gRPC-клиент шлюза балансирует
+# вызовы сам (round_robin). Обычный ClusterIP балансировал бы только
+# соединения, а gRPC держит одно долгое соединение (модуль 10).
+apiVersion: v1
+kind: Service
+metadata:
+  name: inferd
+spec:
+  clusterIP: None
+  selector: { app: inferd }
+  ports:
+    - { name: grpc, port: 9090, targetPort: grpc }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: inferd
+spec:
+  minAvailable: 1 # обновление узлов не уронит все поды разом
+  selector:
+    matchLabels: { app: inferd }

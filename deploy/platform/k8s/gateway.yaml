@@ -1,0 +1,90 @@
+# HTTP-шлюз платформы. API на 8080, метрики на 9102 (не публикуются наружу).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels: { app: gateway }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: gateway }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: gateway }
+    spec:
+      terminationGracePeriodSeconds: 35 # больше 25 с Shutdown в main
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: gateway
+          image: aiplatform/gateway
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: metrics, containerPort: 9102 }
+          env:
+            - { name: KEYS_FILE, value: /etc/gateway/keys.jsonl }
+            - { name: INFERENCE_ADDR, value: "dns:///inferd.aiplatform.svc.cluster.local:9090" }
+            - name: INFERENCE_API_KEY
+              valueFrom: { secretKeyRef: { name: inference-key, key: INFERENCE_API_KEY } }
+            - { name: TRACE_EXPORTER, value: otlp }
+            - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.observability.svc:4317" }
+            - { name: GOMEMLIMIT, valueFrom: { resourceFieldRef: { resource: limits.memory } } }
+          volumeMounts:
+            - { name: keys, mountPath: /etc/gateway, readOnly: true }
+          readinessProbe:
+            httpGet: { path: /readyz, port: http } # готов, только когда inferd отвечает
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /livez, port: http } # жив — не зависит от соседей
+            periodSeconds: 10
+          lifecycle:
+            # Пауза перед SIGTERM: пока под убирают из Endpoints, новые
+            # запросы ещё могут прийти (модуль 13).
+            preStop: { sleep: { seconds: 5 } }
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+      volumes:
+        # secretGenerator добавляет к имени хэш содержимого: новые ключи —
+        # новое имя Secret — новый шаблон пода — плавный перезапуск.
+        - name: keys
+          secret: { secretName: gateway-keys }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+spec:
+  selector: { app: gateway }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: gateway
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: gateway }
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gateway
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: gateway }

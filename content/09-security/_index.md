@@ -23,6 +23,8 @@ Go — один из самых удобных языков для безопа�
 | [OAuth 2.0 и вход через GitHub](/security/oauth/) | роли и потоки, Authorization Code + PKCE, `state`, OpenID Connect, токены между сервисами, API-ключи |
 | [Типичные атаки](/security/attacks/) | OWASP Top 10 на Go: инъекции, XSS, CSRF, SSRF, обход путей, нарушение доступа, DoS и таймауты |
 | [Секреты и зависимости](/security/secrets/) | где хранить секреты, маскировка в логах, `govulncheck`, `gosec`, утечки в git |
+| [Авторизация в сервисах](/security/authorization/) | RBAC, политика в коде, области ключей API, запрет по умолчанию, HTTP и gRPC, изоляция команд и Row-Level Security, mTLS и SPIFFE между сервисами |
+| [Цепочка поставки](/security/supply-chain/) | `go.sum` и база сумм, прокси модулей, тайпсквоттинг boltdb-go, `govulncheck` на реальном запуске, `toolchain`, сведения о сборке, SBOM и подписи |
 | [Практикум](/security/practice/) | LeetCode 1797, хэширование паролей, свой JWT и атаки на него, защита от перебора, клиент без SSRF |
 
 Связанные темы в других модулях: [HTTPS и TLS](/network/https/), [CSRF и заголовки безопасности сайта](/network/website/), [безопасные пути через os.Root и запуск команд](/tools/os/), [безопасность цепочки поставки в GitHub](/github/).

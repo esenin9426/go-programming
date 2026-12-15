@@ -74,7 +74,7 @@ for i in 1 2 3 4; do curl -s localhost:8092; done
 | HTTPS снаружи | `autocert` из [урока про HTTPS](/network/https/), к бэкендам — по HTTP внутри сети |
 | circuit breaker | после N ошибок подряд не слать запросы на бэкенд какое-то время (`sony/gobreaker`) |
 | изменение ответа | хук `ModifyResponse`: добавить заголовки, посчитать размер, переписать тело |
-| метрики | счётчики и гистограммы Prometheus по бэкендам ([модуль 11](/devops/shutdown-observability/)) |
+| метрики | счётчики и гистограммы Prometheus по бэкендам ([модуль 13](/devops/shutdown-observability/)) |
 
 ## Проверьте себя
 

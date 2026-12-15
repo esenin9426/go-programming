@@ -76,6 +76,19 @@ HTTP-клиент для запросов на адреса от пользов�
 
 `netip.Addr` (Go 1.18) — значение, а не срез байт, как `net.IP`: его можно сравнивать через `==` и использовать как ключ map. Метод `Unmap` превращает IPv6-запись IPv4-адреса (`::ffff:127.0.0.1`) в обычный IPv4. Без этого такой адрес прошёл бы проверку `IsLoopback`.
 
+## Авторизация между сервисами
+
+<span class="badge hard">Проект</span> · тема: **RBAC, области ключей, mTLS**
+
+Пакет `examples/security/authz` из [урока про авторизацию](/security/authorization/). Самое интересное — тест mTLS: он выпускает в памяти центр сертификации и сертификаты сервисов с идентичностями SPIFFE и проверяет, что `gateway` может вызывать сервис инференса, `indexer` — нет, а клиента без сертификата или с сертификатом от чужого CA отсекает уже TLS.
+
+<details>
+<summary>Тесты</summary>
+
+@include examples/security/authz/authz_test.go
+
+</details>
+
 ## Дополнительно
 
 - [LeetCode 468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/) — в [практикуме модуля 4](/network/practice/).

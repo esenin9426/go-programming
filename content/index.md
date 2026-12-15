@@ -17,13 +17,15 @@ description: Практический курс по языку Go на русс�
 <a href="/tools/"><b>6. Утилиты и один бинарник</b><span>Кросс-компиляция, версии, embed, генерация кода, файлы и процессы, релизы</span></a>
 <a href="/testing/"><b>7. Тестирование</b><span>Табличные тесты, фейки и моки, synctest для времени и горутин, интеграционные тесты, фаззинг</span></a>
 <a href="/patterns/"><b>8. Генерики и паттерны</b><span>Обобщённые типы и методы, структура проекта, чистая архитектура, DI, паттерны на Go</span></a>
-<a href="/security/"><b>9. Безопасность</b><span>Криптография и пароли, сессии и JWT, OAuth2, типичные атаки, секреты</span></a>
-<a href="/github/"><b>10. GitHub и CI/CD</b><span>Версии модулей, GitHub Actions, линтеры и покрытие, релизы, защита репозитория, деплой</span></a>
-<a href="/devops/"><b>11. Docker и Kubernetes</b><span>Образы, compose, манифесты, пробы, graceful shutdown</span></a>
-<a href="/performance/"><b>12. Производительность</b><span>Бенчмарки, pprof, память и GC, трассировка, PGO</span></a>
-<a href="/ai/"><b>13. AI на Go</b><span>Локальные модели Qwen, стриминг, инструменты, эмбеддинги, RAG, harness агента</span></a>
-<a href="/project/"><b>14. Итоговый проект</b><span>Собираем свою AI-платформу</span></a>
-<a href="/interview/"><b>15. Подготовка к собеседованию</b><span>Вопросы для backend и AI-инженеров, «что выведет код»</span></a>
+<a href="/security/"><b>9. Безопасность</b><span>Криптография и пароли, сессии и JWT, OAuth2, атаки, авторизация в сервисах, цепочка поставки</span></a>
+<a href="/grpc/"><b>10. gRPC и Protobuf</b><span>Контракты и эволюция схем, buf, четыре вида RPC, ошибки и дедлайны, interceptors, повторы, балансировка</span></a>
+<a href="/observability/"><b>11. Наблюдаемость</b><span>Логи slog с trace_id, метрики Prometheus и алерты, трейсинг OpenTelemetry через HTTP и gRPC</span></a>
+<a href="/github/"><b>12. GitHub и CI/CD</b><span>Версии модулей, GitHub Actions, линтеры и покрытие, релизы, защита репозитория, деплой</span></a>
+<a href="/devops/"><b>13. Docker и Kubernetes</b><span>Образы, compose, манифесты, пробы, graceful shutdown</span></a>
+<a href="/performance/"><b>14. Производительность</b><span>Бенчмарки, pprof, память и GC, трассировка, PGO</span></a>
+<a href="/ai/"><b>15. AI на Go</b><span>Локальные модели Qwen, стриминг, инструменты, эмбеддинги, RAG, harness агента</span></a>
+<a href="/project/"><b>16. Итоговый проект</b><span>AI-платформа: шлюз с ключами и лимитами, gRPC, наблюдаемость, деплой в Kubernetes — с эталонной реализацией</span></a>
+<a href="/interview/"><b>17. Подготовка к собеседованию</b><span>Вопросы для backend и AI-инженеров, «что выведет код»</span></a>
 </div>
 
 ## Как проходить курс

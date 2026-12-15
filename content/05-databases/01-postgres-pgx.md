@@ -102,7 +102,7 @@ SELECT ... FROM notes WHERE id > $1 ORDER BY id LIMIT $2
 
 ## pgvector
 
-Расширение [`pgvector`](https://github.com/pgvector/pgvector) превращает Postgres в векторную БД — это основа RAG в [модуле 13](/ai/embeddings-rag/). Образ `pgvector/pgvector` в нашем `docker-compose.yml` уже содержит его.
+Расширение [`pgvector`](https://github.com/pgvector/pgvector) превращает Postgres в векторную БД — это основа RAG в [модуле 15](/ai/embeddings-rag/). Образ `pgvector/pgvector` в нашем `docker-compose.yml` уже содержит его.
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;

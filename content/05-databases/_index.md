@@ -43,7 +43,7 @@ docker compose up -d postgres clickhouse
 
 Полезно: проверять SQL до того, как переносить его в Go; смотреть `EXPLAIN ANALYZE` (Postgres) и `EXPLAIN indexes = 1` (ClickHouse); решать SQL-задачи [практикума](/databases/practice/) на своих данных.
 
-Альтернатива — **SQLTools** (`mtxr.sqltools`) с драйверами для PostgreSQL и ClickHouse. Если нужен полноценный отдельный клиент, есть DBeaver и DataGrip. В модуле 13 Postgres будет хранить векторы (pgvector), их тоже удобно смотреть этим клиентом.
+Альтернатива — **SQLTools** (`mtxr.sqltools`) с драйверами для PostgreSQL и ClickHouse. Если нужен полноценный отдельный клиент, есть DBeaver и DataGrip. В модуле 15 Postgres будет хранить векторы (pgvector), их тоже удобно смотреть этим клиентом.
 
 | Урок | Темы |
 |---|---|

@@ -1,0 +1,25 @@
+# Алерты по симптомам, которые видит пользователь, а не по причинам
+# (CPU, память): ошибки и задержка.
+groups:
+  - name: askd
+    rules:
+      - alert: AskdHighErrorRate
+        # Доля ответов 5xx за 5 минут больше 5 %.
+        expr: |
+          sum(rate(http_requests_total{job="askd",code=~"5.."}[5m]))
+            / sum(rate(http_requests_total{job="askd"}[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "askd: больше 5 % ошибок"
+      - alert: AskdSlow
+        # 95-й перцентиль времени ответа больше 10 с.
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{job="askd",route="POST /v1/ask"}[5m]))) > 10
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "askd: p95 больше 10 с"

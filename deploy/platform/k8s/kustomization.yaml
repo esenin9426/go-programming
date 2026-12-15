@@ -1,0 +1,23 @@
+# kubectl apply -k deploy/platform/k8s
+# Перед применением замените keys.jsonl и secret.env своими значениями
+# (в git лежат только примеры) или подключите External Secrets / Vault.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: aiplatform
+resources:
+  - namespace.yaml
+  - inferd.yaml
+  - gateway.yaml
+  - networkpolicy.yaml
+secretGenerator:
+  - name: gateway-keys
+    files: [keys.jsonl=keys.example.jsonl]
+  - name: inference-key
+    envs: [secret.example.env]
+images: # версии образов меняются здесь, а не в манифестах
+  - name: aiplatform/gateway
+    newName: ghcr.io/you/aiplatform-gateway
+    newTag: v0.1.0
+  - name: aiplatform/inferd
+    newName: ghcr.io/you/aiplatform-inferd
+    newTag: v0.1.0

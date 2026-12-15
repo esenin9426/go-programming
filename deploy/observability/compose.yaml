@@ -1,0 +1,28 @@
+# Стек наблюдаемости для модуля 11: Prometheus собирает метрики askd,
+# Jaeger принимает трейсы по OTLP и показывает их в браузере.
+#
+#   docker compose -f deploy/observability/compose.yaml up -d
+#   Prometheus: http://localhost:9091   Jaeger: http://localhost:16686
+#
+# Сервисы запускаются на хосте:
+#   INFERENCE_API_KEYS=dev-key go run ./examples/grpc/cmd/inferd -trace otlp
+#   INFERENCE_API_KEY=dev-key go run ./examples/observability/cmd/askd -trace otlp
+services:
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "16686:16686" # интерфейс
+      - "4317:4317"   # OTLP gRPC — сюда шлют otlptracegrpc
+      - "4318:4318"   # OTLP HTTP
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --enable-feature=exemplar-storage # хранить ссылки на трейсы из гистограмм
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # askd работает на хосте (нужно в Linux)

@@ -1,0 +1,63 @@
+# Вся платформа локально: шлюз, сервис инференса, Jaeger и Prometheus.
+#
+#   go run ./examples/platform/cmd/gateway keygen -id me -team red -roles admin >> deploy/platform/keys.jsonl
+#   docker compose -f deploy/platform/compose.yaml up --build
+#   curl -N localhost:8080/v1/chat -H "Authorization: Bearer <ключ>" \
+#     -d '{"model":"qwen2.5:7b","stream":true,"messages":[{"role":"user","content":"Привет"}]}'
+#
+# Модель — Ollama на хосте (модуль 15). Jaeger: http://localhost:16686
+services:
+  inferd:
+    build:
+      context: ../..
+      dockerfile: deploy/platform/Dockerfile
+      args: { CMD: examples/grpc/cmd/inferd }
+    command: ["-model", "llm", "-trace", "otlp"]
+    environment:
+      INFERENCE_API_KEYS: ${INFERENCE_API_KEY:-dev-key}
+      LLM_BASE_URL: http://host.docker.internal:11434/v1
+      LLM_MODEL: qwen2.5:7b
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+      OTEL_EXPORTER_OTLP_INSECURE: "true"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/platform/Dockerfile
+      args: { CMD: examples/platform/cmd/gateway }
+    ports: ["8080:8080"]
+    environment:
+      KEYS_FILE: /etc/gateway/keys.jsonl
+      INFERENCE_ADDR: dns:///inferd:9090
+      INFERENCE_API_KEY: ${INFERENCE_API_KEY:-dev-key}
+      TRACE_EXPORTER: otlp
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+      OTEL_EXPORTER_OTLP_INSECURE: "true"
+    volumes:
+      - ./keys.jsonl:/etc/gateway/keys.jsonl:ro
+    depends_on: [inferd]
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports: ["16686:16686"]
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--enable-feature=exemplar-storage"]
+    ports: ["9091:9090"]
+    volumes:
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+    configs:
+      - source: prometheus
+        target: /etc/prometheus/prometheus.yml
+
+configs:
+  prometheus:
+    content: |
+      global: { scrape_interval: 15s }
+      rule_files: [/etc/prometheus/alerts.yml]
+      scrape_configs:
+        - job_name: gateway
+          scrape_protocols: [OpenMetricsText1.0.0]
+          static_configs: [{ targets: ["gateway:9102"] }]

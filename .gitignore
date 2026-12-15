@@ -3,3 +3,8 @@
 .DS_Store
 .env
 /.cache/
+
+# Ключи платформы (только хэши, но не для git) и настоящие секреты
+/deploy/platform/keys.jsonl
+/deploy/platform/k8s/keys.jsonl
+/deploy/platform/k8s/secret.env

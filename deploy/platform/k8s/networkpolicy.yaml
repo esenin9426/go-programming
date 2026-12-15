@@ -1,0 +1,16 @@
+# inferd принимает соединения только от шлюза: даже со своим ключом
+# другой под в кластере до модели не дотянется.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: inferd-from-gateway
+spec:
+  podSelector:
+    matchLabels: { app: inferd }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: gateway }
+      ports:
+        - { port: 9090, protocol: TCP }
