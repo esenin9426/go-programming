@@ -15,14 +15,15 @@ description: Практический курс по языку Go на русс�
 <a href="/network/"><b>4. Сеть и веб</b><span>TCP и UDP, свой сайт, HTTPS и Let's Encrypt, HTTP/3, WebSocket, балансировщик</span></a>
 <a href="/databases/"><b>5. Базы данных</b><span>PostgreSQL (pgx, миграции, sqlc), ClickHouse</span></a>
 <a href="/tools/"><b>6. Утилиты и один бинарник</b><span>Кросс-компиляция, версии, embed, генерация кода, файлы и процессы, релизы</span></a>
-<a href="/patterns/"><b>7. Генерики и паттерны</b><span>Обобщённые типы и методы, структура проекта, чистая архитектура, DI, паттерны на Go</span></a>
-<a href="/security/"><b>8. Безопасность</b><span>Криптография и пароли, сессии и JWT, OAuth2, типичные атаки, секреты</span></a>
-<a href="/github/"><b>9. GitHub и CI/CD</b><span>Версии модулей, GitHub Actions, линтеры и покрытие, релизы, защита репозитория, деплой</span></a>
-<a href="/devops/"><b>10. Docker и Kubernetes</b><span>Образы, compose, манифесты, пробы, graceful shutdown</span></a>
-<a href="/performance/"><b>11. Производительность</b><span>Бенчмарки, pprof, память и GC, трассировка, PGO</span></a>
-<a href="/ai/"><b>12. AI на Go</b><span>Локальные модели Qwen, стриминг, инструменты, эмбеддинги, RAG, harness агента</span></a>
-<a href="/project/"><b>13. Итоговый проект</b><span>Собираем свою AI-платформу</span></a>
-<a href="/interview/"><b>14. Подготовка к собеседованию</b><span>Вопросы для backend и AI-инженеров, «что выведет код»</span></a>
+<a href="/testing/"><b>7. Тестирование</b><span>Табличные тесты, фейки и моки, synctest для времени и горутин, интеграционные тесты, фаззинг</span></a>
+<a href="/patterns/"><b>8. Генерики и паттерны</b><span>Обобщённые типы и методы, структура проекта, чистая архитектура, DI, паттерны на Go</span></a>
+<a href="/security/"><b>9. Безопасность</b><span>Криптография и пароли, сессии и JWT, OAuth2, типичные атаки, секреты</span></a>
+<a href="/github/"><b>10. GitHub и CI/CD</b><span>Версии модулей, GitHub Actions, линтеры и покрытие, релизы, защита репозитория, деплой</span></a>
+<a href="/devops/"><b>11. Docker и Kubernetes</b><span>Образы, compose, манифесты, пробы, graceful shutdown</span></a>
+<a href="/performance/"><b>12. Производительность</b><span>Бенчмарки, pprof, память и GC, трассировка, PGO</span></a>
+<a href="/ai/"><b>13. AI на Go</b><span>Локальные модели Qwen, стриминг, инструменты, эмбеддинги, RAG, harness агента</span></a>
+<a href="/project/"><b>14. Итоговый проект</b><span>Собираем свою AI-платформу</span></a>
+<a href="/interview/"><b>15. Подготовка к собеседованию</b><span>Вопросы для backend и AI-инженеров, «что выведет код»</span></a>
 </div>
 
 ## Как проходить курс

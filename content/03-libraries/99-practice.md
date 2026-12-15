@@ -49,7 +49,7 @@ description: TinyURL, Underground System и REST-сервис сокращени
 
 </details>
 
-Этот сервис мы упакуем в Docker и развернём в Kubernetes в [модуле 10](/devops/).
+Этот сервис мы упакуем в Docker и развернём в Kubernetes в [модуле 11](/devops/).
 
 ## Дополнительно
 
