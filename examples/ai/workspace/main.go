@@ -7,7 +7,7 @@
 // через "../" или символическую ссылку.
 //
 //	go run ./examples/ai/workspace -dir ./content/12-ai "Какие уроки в модуле? Запиши их список в lessons.txt"
-//	LLM_MODEL=qwen2.5:7b go run ./examples/ai/workspace -dir . "..."
+//	LLM_MODEL=qwen3.5:2b go run ./examples/ai/workspace -dir . "..."
 package main
 
 import (
@@ -127,10 +127,16 @@ func main() {
 	h, err := harness.New(harness.Config{
 		Model: llm.FromEnv(),
 		System: "Ты агент, работающий с файлами в рабочем каталоге. Сначала смотри list_dir, " +
-			"читай нужные файлы и только потом отвечай. Пути — относительные. Отвечай по-русски кратко.",
-		Tools:    tools(root),
-		MaxSteps: *steps,
-		Approve:  approve(bufio.NewReader(os.Stdin)),
+			"читай нужные файлы и только потом отвечай. Пути — относительные. " +
+			// Маленькие модели (qwen3.5:2b) склонны пересказать результат первого
+			// инструмента и закончить. Явное правило заметно помогает.
+			"Если в задаче несколько шагов, выполни каждый вызовом инструмента; " +
+			"не отвечай, пока не сделаны все. Отвечай по-русски кратко.",
+		Tools: tools(root),
+		// Без режима размышлений: на ноутбуке без GPU он растягивает каждый шаг на минуты.
+		ReasoningEffort: "none",
+		MaxSteps:        *steps,
+		Approve:         approve(bufio.NewReader(os.Stdin)),
 		OnEvent: func(e harness.Event) {
 			switch e.Kind {
 			case harness.EventToolStart:

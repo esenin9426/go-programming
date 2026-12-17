@@ -40,5 +40,5 @@ go run ./cmd/site check          # сборка сайта и проверка �
 ```bash
 docker compose up -d postgres clickhouse
 PG_DSN=postgres://app:app@localhost:5432/app?sslmode=disable go test ./problems/databases/repo/
-ollama pull qwen3.5:4b && ollama pull qwen3-embedding:0.6b   # локальные модели для examples/ai/*
+ollama pull qwen3.5:2b && ollama pull qwen3-embedding:0.6b   # локальные модели для examples/ai/*
 ```

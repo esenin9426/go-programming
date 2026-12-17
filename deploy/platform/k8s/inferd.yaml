@@ -29,7 +29,7 @@ spec:
             - name: INFERENCE_API_KEYS
               valueFrom: { secretKeyRef: { name: inference-key, key: INFERENCE_API_KEY } }
             - { name: LLM_BASE_URL, value: "http://vllm.models.svc:8000/v1" } # сервер модели в кластере
-            - { name: LLM_MODEL, value: "qwen2.5:7b" }
+            - { name: LLM_MODEL, value: "qwen3.5:2b" }
             - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.observability.svc:4317" }
             - { name: GOMEMLIMIT, valueFrom: { resourceFieldRef: { resource: limits.memory } } }
           readinessProbe:

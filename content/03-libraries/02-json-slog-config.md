@@ -100,7 +100,7 @@ type Config struct {
 func Load() (Config, error) {
 	c := Config{
 		Addr:     env("ADDR", ":8080"),
-		LLMModel: env("LLM_MODEL", "qwen3.5:4b"),
+		LLMModel: env("LLM_MODEL", "qwen3.5:2b"),
 	}
 	c.DatabaseURL = os.Getenv("DATABASE_URL")
 	if c.DatabaseURL == "" {

@@ -64,6 +64,10 @@ func (m LLM) Generate(ctx context.Context, prompt string, maxTokens int) iter.Se
 		s := m.Client.ChatStream(ctx, llm.Request{
 			Messages:  msgs,
 			MaxTokens: maxTokens,
+			// Qwen3.5 по умолчанию сначала «думает». На ноутбуке без GPU
+			// qwen3.5:2b тратит на это минуты и тысячи токенов, а клиент
+			// всё это время не видит ни одного токена ответа.
+			ReasoningEffort: "none",
 		})
 		for chunk := range s.Chunks() {
 			if chunk.Content != "" && !yield(chunk.Content, nil) {

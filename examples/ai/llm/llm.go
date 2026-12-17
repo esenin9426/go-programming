@@ -28,7 +28,7 @@ import (
 // Значения по умолчанию: Ollama на локальной машине и маленькие модели Qwen.
 const (
 	DefaultBaseURL    = "http://localhost:11434/v1"
-	DefaultModel      = "qwen3.5:4b"
+	DefaultModel      = "qwen3.5:2b"
 	DefaultEmbedModel = "qwen3-embedding:0.6b"
 )
 

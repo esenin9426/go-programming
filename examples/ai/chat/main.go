@@ -1,12 +1,12 @@
 // Чат с локальной моделью Qwen в терминале: стриминг ответа и история диалога.
 //
-//	ollama pull qwen3.5:4b
+//	ollama pull qwen3.5:2b
 //	go run ./examples/ai/chat
 //
 // Другая модель или сервер — через переменные окружения:
 //
 //	LLM_MODEL=qwen3.5:9b go run ./examples/ai/chat
-//	LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen3.5-4B go run ./examples/ai/chat   # vLLM
+//	LLM_BASE_URL=http://localhost:8000/v1 LLM_MODEL=Qwen/Qwen3.5-2B go run ./examples/ai/chat   # vLLM
 package main
 
 import (

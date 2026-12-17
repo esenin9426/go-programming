@@ -29,7 +29,7 @@ printf '/ping\nкак дела\n' | go run ./examples/grpc/cmd/infer chat
 С настоящей моделью (нужен запущенный Ollama из [модуля 15](/ai/llm-api/#локальные-модели-ollama-и-qwen)):
 
 ```bash
-INFERENCE_API_KEYS=dev-key LLM_MODEL=qwen2.5:7b go run ./examples/grpc/cmd/inferd -model llm
+INFERENCE_API_KEYS=dev-key LLM_MODEL=qwen3.5:2b go run ./examples/grpc/cmd/inferd -model llm
 ```
 
 ## Упражнения модуля

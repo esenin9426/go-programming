@@ -65,6 +65,10 @@ type Config struct {
 	System string
 	Tools  []Tool
 
+	// ReasoningEffort передаётся модели как есть: "none" выключает режим
+	// размышлений Qwen3.5 (быстрее на слабом железе), "" — по умолчанию модели.
+	ReasoningEffort string
+
 	MaxSteps      int           // ходов модели на одну задачу; по умолчанию 20
 	MaxTokens     int           // бюджет токенов на задачу; 0 — без лимита
 	ToolTimeout   time.Duration // на один вызов; по умолчанию 30 с
@@ -185,7 +189,7 @@ func (h *Harness) Continue(ctx context.Context, history []llm.Message, task stri
 		if h.compact(res.Messages) {
 			h.emit(Event{Kind: EventCompact, Step: res.Steps, Text: "старые выводы инструментов сжаты"})
 		}
-		resp, err := h.cfg.Model.Chat(ctx, llm.Request{Messages: res.Messages, Tools: h.decls})
+		resp, err := h.cfg.Model.Chat(ctx, llm.Request{Messages: res.Messages, Tools: h.decls, ReasoningEffort: h.cfg.ReasoningEffort})
 		if err != nil {
 			return res, fmt.Errorf("harness: шаг %d: %w", res.Steps+1, err)
 		}

@@ -4,7 +4,7 @@
 // из problems/ai/tooldispatch и возвращаем результат сообщением role=tool,
 // пока модель не ответит текстом (finish_reason != "tool_calls").
 //
-//	ollama pull qwen3.5:4b
+//	ollama pull qwen3.5:2b
 //	go run ./examples/ai/agent "Сколько будет 17*23 и какая погода в Казани?"
 package main
 

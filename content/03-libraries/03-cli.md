@@ -10,7 +10,7 @@ Go — отличный язык для утилит командной стро
 ```go
 func main() {
 	var (
-		model   = flag.String("model", "qwen3.5:4b", "модель LLM")
+		model   = flag.String("model", "qwen3.5:2b", "модель LLM")
 		maxTok  = flag.Int("max-tokens", 1024, "лимит токенов ответа")
 		timeout = flag.Duration("timeout", 30*time.Second, "таймаут запроса")
 		verbose = flag.Bool("v", false, "подробный вывод")
@@ -65,7 +65,7 @@ var askCmd = &cobra.Command{
 }
 
 func main() {
-	askCmd.Flags().String("model", "qwen3.5:4b", "модель")
+	askCmd.Flags().String("model", "qwen3.5:2b", "модель")
 	rootCmd.AddCommand(askCmd)
 	if err := rootCmd.ExecuteContext(context.Background()); err != nil {
 		os.Exit(1)

@@ -43,7 +43,7 @@ var (
 mux.Handle("GET /metrics", promhttp.Handler())
 
 // в коде:
-llmTokens.WithLabelValues("qwen3.5:4b", "output").Add(float64(usage.OutputTokens))
+llmTokens.WithLabelValues("qwen3.5:2b", "output").Add(float64(usage.OutputTokens))
 ```
 
 Правило меток: только значения с **ограниченным** числом вариантов (маршрут-шаблон, а не URL с id; модель, а не id пользователя), иначе Prometheus «взорвётся» по памяти.

@@ -3,7 +3,7 @@
 #   go run ./examples/platform/cmd/gateway keygen -id me -team red -roles admin >> deploy/platform/keys.jsonl
 #   docker compose -f deploy/platform/compose.yaml up --build
 #   curl -N localhost:8080/v1/chat -H "Authorization: Bearer <ключ>" \
-#     -d '{"model":"qwen2.5:7b","stream":true,"messages":[{"role":"user","content":"Привет"}]}'
+#     -d '{"model":"qwen3.5:2b","stream":true,"messages":[{"role":"user","content":"Привет"}]}'
 #
 # Модель — Ollama на хосте (модуль 15). Jaeger: http://localhost:16686
 services:
@@ -16,7 +16,7 @@ services:
     environment:
       INFERENCE_API_KEYS: ${INFERENCE_API_KEY:-dev-key}
       LLM_BASE_URL: http://host.docker.internal:11434/v1
-      LLM_MODEL: qwen2.5:7b
+      LLM_MODEL: qwen3.5:2b
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
       OTEL_EXPORTER_OTLP_INSECURE: "true"
     extra_hosts: ["host.docker.internal:host-gateway"]

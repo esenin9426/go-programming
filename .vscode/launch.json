@@ -26,7 +26,7 @@
       "env": { "ADDR": ":8081" }
     },
     {
-      // Нужен запущенный Ollama и модель: ollama pull qwen3.5:4b.
+      // Нужен запущенный Ollama и модель: ollama pull qwen3.5:2b.
       // Другая модель или облачный сервер — поменяйте env (ключи держите в .env, он в .gitignore).
       "name": "AI-агент",
       "type": "go",
@@ -35,7 +35,7 @@
       "program": "${workspaceFolder}/examples/ai/agent",
       "env": {
         "LLM_BASE_URL": "http://localhost:11434/v1",
-        "LLM_MODEL": "qwen3.5:4b"
+        "LLM_MODEL": "qwen3.5:2b"
       },
       "args": ["Сколько будет 17*23 и какая погода в Казани?"]
     },

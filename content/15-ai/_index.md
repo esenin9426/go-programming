@@ -39,10 +39,10 @@ description: Локальные модели Qwen через Ollama, OpenAI-со
 ```bash
 brew install ollama          # или установщик с ollama.com; Linux: curl -fsSL https://ollama.com/install.sh | sh
 ollama serve                 # если Ollama не запустился сам как приложение
-ollama pull qwen3.5:4b              # чат и агенты (~3,3 ГБ)
+ollama pull qwen3.5:2b              # чат и агенты (~2,7 ГБ)
 ollama pull qwen3-embedding:0.6b    # эмбеддинги для RAG (~0,6 ГБ)
 ```
 
-Хватит ноутбука с 8 ГБ памяти. На Apple Silicon или с GPU можно взять модель крупнее, таблица выбора — в [первом уроке](/ai/llm-api/#какую-модель-выбрать). Все запускаемые программы лежат в `examples/ai/`, клиент к API — в `examples/ai/llm`.
+Хватит ноутбука с 6–8 ГБ памяти и без GPU. На Apple Silicon или с GPU можно взять модель крупнее, таблица выбора — в [первом уроке](/ai/llm-api/#какую-модель-выбрать). Все запускаемые программы лежат в `examples/ai/`, клиент к API — в `examples/ai/llm`.
 
 Облачные модели (в том числе Qwen в облаке Alibaba или Claude) подключаются к тому же коду переменными `LLM_BASE_URL`, `LLM_MODEL` и `LLM_API_KEY`: все они поддерживают OpenAI-совместимый API.

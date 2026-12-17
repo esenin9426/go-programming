@@ -97,6 +97,8 @@ go test -race ./examples/platform/...
 
 ## Живой запуск
 
+Запуск ниже записан на `qwen2.5:7b`; с моделью курса по умолчанию `qwen3.5:2b` команды те же, отличается только `LLM_MODEL`.
+
 ```text
 $ ./gateway keygen -id ann -team red -roles developer -rpm 2 2>secret.txt >>keys.jsonl
 $ INFERENCE_API_KEYS=dev-key LLM_MODEL=qwen2.5:7b ./inferd -model llm &

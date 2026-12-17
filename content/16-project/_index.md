@@ -27,7 +27,7 @@ KEYS_FILE=keys.jsonl INFERENCE_API_KEY=dev-key INFERENCE_ADDR=127.0.0.1:9090 \
   go run ./examples/platform/cmd/gateway &
 
 curl -N localhost:8080/v1/chat -H "Authorization: Bearer sk_live_..." \
-  -d '{"model":"qwen2.5:7b","stream":true,"messages":[{"role":"user","content":"Привет"}]}'
+  -d '{"model":"qwen3.5:2b","stream":true,"messages":[{"role":"user","content":"Привет"}]}'
 curl localhost:8080/v1/usage -H "Authorization: Bearer sk_live_..."
 curl -s localhost:9102/metrics | grep -E '^(http|llm)_'
 ```

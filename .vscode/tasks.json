@@ -51,7 +51,7 @@
     {
       "label": "AI: скачать модели Qwen",
       "type": "shell",
-      "command": "ollama pull qwen3.5:4b && ollama pull qwen3-embedding:0.6b",
+      "command": "ollama pull qwen3.5:2b && ollama pull qwen3-embedding:0.6b",
       "problemMatcher": []
     }
   ]

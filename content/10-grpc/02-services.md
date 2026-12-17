@@ -216,7 +216,7 @@ md, _ := metadata.FromIncomingContext(ctx)
 ids := md.Get("x-request-id") // []string
 
 // сервер: отправить заголовок ответа и трейлер
-grpc.SetHeader(ctx, metadata.Pairs("x-model", "qwen2.5:7b"))
+grpc.SetHeader(ctx, metadata.Pairs("x-model", "qwen3.5:2b"))
 grpc.SetTrailer(ctx, metadata.Pairs("x-tokens", "42"))
 
 // клиент: получить их
