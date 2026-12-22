@@ -142,7 +142,7 @@ tp := sdktrace.NewTracerProvider(sdktrace.WithSpanProcessor(rec))
 otel.SetTracerProvider(tp) // или передать tp в WithTracerProvider
 // ... вызов ...
 for _, s := range rec.Ended() {
-	s.Name(), s.Status().Code, s.Attributes(), s.Events()
+	t.Log(s.Name(), s.Status().Code, s.Attributes(), s.Events())
 }
 ```
 

@@ -97,7 +97,8 @@ gRPC держит **одно долгое HTTP/2-соединение** и пу�
 
    ```go
    grpc.NewClient("dns:///inference-headless.ai.svc.cluster.local:9090",
-   	grpc.WithDefaultServiceConfig(`{"loadBalancingConfig":[{"round_robin":{}}]}`))
+   	grpc.WithDefaultServiceConfig(`{"loadBalancingConfig":[{"round_robin":{}}]}`),
+   	grpc.WithDisableServiceConfig()) // см. «Ловушка: service config из DNS» выше
    ```
 
    Мы проверили на двух серверах за адресом `localhost` (IPv4 и IPv6): по умолчанию (`pick_first`) все 10 вызовов ушли на один сервер, с `round_robin` — 6 и 4.

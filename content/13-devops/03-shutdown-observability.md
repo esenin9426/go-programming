@@ -20,6 +20,8 @@ description: Обработка SIGTERM, порядок остановки, ме
 
 ## Метрики: Prometheus
 
+Здесь — минимум, который нужен сервису в Kubernetes. Подробно — метки и кардинальность, гистограммы для LLM, алерты, exemplars, трейс через HTTP и gRPC, логи с `trace_id` — в [модуле 11. Наблюдаемость](/observability/).
+
 ```go
 import (
 	"github.com/prometheus/client_golang/prometheus"
