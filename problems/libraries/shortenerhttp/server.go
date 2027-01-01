@@ -13,7 +13,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/kortony/go-programming/problems/libraries/tinyurl"
+	"github.com/esenin9426/go-programming/problems/libraries/tinyurl"
 )
 
 type Server struct {

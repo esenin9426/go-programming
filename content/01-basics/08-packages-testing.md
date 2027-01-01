@@ -25,7 +25,7 @@ description: Экспорт, internal, go.mod и версии, табличны�
 ## go.mod и зависимости
 
 ```text
-module github.com/kortony/go-programming
+module github.com/esenin9426/go-programming
 
 go 1.27
 

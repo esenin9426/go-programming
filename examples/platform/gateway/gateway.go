@@ -21,12 +21,12 @@ import (
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
 	"google.golang.org/grpc/status"
 
-	inferencev1 "github.com/kortony/go-programming/examples/grpc/gen/inference/v1"
-	"github.com/kortony/go-programming/examples/observability/obs"
-	"github.com/kortony/go-programming/examples/platform/keys"
-	"github.com/kortony/go-programming/examples/platform/ratelimit"
-	"github.com/kortony/go-programming/examples/platform/usage"
-	"github.com/kortony/go-programming/examples/security/authz"
+	inferencev1 "github.com/esenin9426/go-programming/examples/grpc/gen/inference/v1"
+	"github.com/esenin9426/go-programming/examples/observability/obs"
+	"github.com/esenin9426/go-programming/examples/platform/keys"
+	"github.com/esenin9426/go-programming/examples/platform/ratelimit"
+	"github.com/esenin9426/go-programming/examples/platform/usage"
+	"github.com/esenin9426/go-programming/examples/security/authz"
 )
 
 // KeyStore — хранилище ключей; объявлено здесь, у потребителя.

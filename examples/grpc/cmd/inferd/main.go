@@ -23,10 +23,10 @@ import (
 	"google.golang.org/grpc/keepalive"
 	"google.golang.org/grpc/reflection"
 
-	"github.com/kortony/go-programming/examples/ai/llm"
-	inferencev1 "github.com/kortony/go-programming/examples/grpc/gen/inference/v1"
-	"github.com/kortony/go-programming/examples/grpc/inference"
-	"github.com/kortony/go-programming/examples/observability/obs"
+	"github.com/esenin9426/go-programming/examples/ai/llm"
+	inferencev1 "github.com/esenin9426/go-programming/examples/grpc/gen/inference/v1"
+	"github.com/esenin9426/go-programming/examples/grpc/inference"
+	"github.com/esenin9426/go-programming/examples/observability/obs"
 )
 
 func main() {

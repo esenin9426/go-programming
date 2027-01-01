@@ -24,7 +24,7 @@ import (
 	"time"
 )
 
-const modulePath = "github.com/kortony/go-programming/exercises/"
+const modulePath = "github.com/esenin9426/go-programming/exercises/"
 
 // todoMarker — текст паники в заготовках. Упражнение с ним считается «не начатым».
 const todoMarker = "TODO: реализуйте"

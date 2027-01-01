@@ -21,7 +21,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kortony/go-programming/problems/network/balancer"
+	"github.com/esenin9426/go-programming/problems/network/balancer"
 )
 
 type ctxKey struct{}

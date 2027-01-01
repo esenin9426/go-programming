@@ -20,9 +20,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/kortony/go-programming/examples/patterns/notes/internal/httpapi"
-	"github.com/kortony/go-programming/examples/patterns/notes/internal/memory"
-	"github.com/kortony/go-programming/examples/patterns/notes/internal/note"
+	"github.com/esenin9426/go-programming/examples/patterns/notes/internal/httpapi"
+	"github.com/esenin9426/go-programming/examples/patterns/notes/internal/memory"
+	"github.com/esenin9426/go-programming/examples/patterns/notes/internal/note"
 )
 
 func main() {

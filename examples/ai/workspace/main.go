@@ -25,8 +25,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kortony/go-programming/examples/ai/harness"
-	"github.com/kortony/go-programming/examples/ai/llm"
+	"github.com/esenin9426/go-programming/examples/ai/harness"
+	"github.com/esenin9426/go-programming/examples/ai/llm"
 )
 
 type pathIn struct {

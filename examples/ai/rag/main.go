@@ -26,9 +26,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kortony/go-programming/examples/ai/llm"
-	"github.com/kortony/go-programming/problems/ai/chunker"
-	"github.com/kortony/go-programming/problems/ai/cosine"
+	"github.com/esenin9426/go-programming/examples/ai/llm"
+	"github.com/esenin9426/go-programming/problems/ai/chunker"
+	"github.com/esenin9426/go-programming/problems/ai/cosine"
 )
 
 // Embedder превращает тексты в векторы. Интерфейс объявлен у потребителя:

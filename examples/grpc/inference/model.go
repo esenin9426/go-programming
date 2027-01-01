@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kortony/go-programming/examples/ai/llm"
+	"github.com/esenin9426/go-programming/examples/ai/llm"
 )
 
 // Model генерирует ответ по токенам. Интерфейс объявлен здесь, у потребителя:

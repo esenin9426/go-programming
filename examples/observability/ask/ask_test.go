@@ -16,8 +16,8 @@ import (
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
 
-	"github.com/kortony/go-programming/examples/observability/ask"
-	"github.com/kortony/go-programming/examples/observability/obs"
+	"github.com/esenin9426/go-programming/examples/observability/ask"
+	"github.com/esenin9426/go-programming/examples/observability/obs"
 )
 
 type fakeModel struct{ err error }

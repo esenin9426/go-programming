@@ -13,7 +13,7 @@ gRPC — RPC-фреймворк поверх HTTP/2 с контрактом в P
 // proto/llm/v1/llm.proto
 syntax = "proto3";
 package llm.v1;
-option go_package = "github.com/kortony/aiplatform/gen/llm/v1;llmv1";
+option go_package = "github.com/you/aiplatform/gen/llm/v1;llmv1";
 
 service Completion {
   rpc Complete(CompleteRequest) returns (CompleteResponse);

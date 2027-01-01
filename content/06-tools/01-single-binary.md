@@ -89,7 +89,7 @@ go build -o bin/version -ldflags "-X main.version=1.2.0" ./examples/tools/versio
 ```text
 версия:   1.2.0
 Go:       go1.27.3 darwin/amd64
-модуль:   github.com/kortony/go-programming (devel)
+модуль:   github.com/esenin9426/go-programming (devel)
 -ldflags: -X main.version=1.2.0
 CGO_ENABLED: 1
 GOARCH:   amd64

@@ -31,7 +31,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/kortony/go-programming/examples/ai/llm"
+	"github.com/esenin9426/go-programming/examples/ai/llm"
 )
 
 // Model — то, что нужно harness от модели. *llm.Client ему удовлетворяет.

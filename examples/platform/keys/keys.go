@@ -15,7 +15,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/kortony/go-programming/examples/security/authz"
+	"github.com/esenin9426/go-programming/examples/security/authz"
 )
 
 // Prefix помогает сканерам секретов (GitHub push protection, gitleaks)

@@ -10,7 +10,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/kortony/go-programming/examples/patterns/notes/internal/note"
+	"github.com/esenin9426/go-programming/examples/patterns/notes/internal/note"
 )
 
 // NoteService — методы сервиса, которые нужны обработчикам. Снова интерфейс

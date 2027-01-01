@@ -17,7 +17,7 @@ import (
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
 
-	"github.com/kortony/go-programming/examples/observability/obs"
+	"github.com/esenin9426/go-programming/examples/observability/obs"
 )
 
 func TestLoggerAddsTraceIDAndRedacts(t *testing.T) {

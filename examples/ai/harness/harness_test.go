@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kortony/go-programming/examples/ai/llm"
+	"github.com/esenin9426/go-programming/examples/ai/llm"
 )
 
 // script — фейковая модель: отдаёт заранее заданные ответы по очереди и

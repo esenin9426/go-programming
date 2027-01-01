@@ -17,8 +17,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/grpc/test/bufconn"
 
-	inferencev1 "github.com/kortony/go-programming/examples/grpc/gen/inference/v1"
-	"github.com/kortony/go-programming/examples/grpc/inference"
+	inferencev1 "github.com/esenin9426/go-programming/examples/grpc/gen/inference/v1"
+	"github.com/esenin9426/go-programming/examples/grpc/inference"
 )
 
 const testKey = "test-key"

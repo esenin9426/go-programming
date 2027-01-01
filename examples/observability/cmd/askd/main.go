@@ -26,10 +26,10 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	inferencev1 "github.com/kortony/go-programming/examples/grpc/gen/inference/v1"
-	"github.com/kortony/go-programming/examples/grpc/inference"
-	"github.com/kortony/go-programming/examples/observability/ask"
-	"github.com/kortony/go-programming/examples/observability/obs"
+	inferencev1 "github.com/esenin9426/go-programming/examples/grpc/gen/inference/v1"
+	"github.com/esenin9426/go-programming/examples/grpc/inference"
+	"github.com/esenin9426/go-programming/examples/observability/ask"
+	"github.com/esenin9426/go-programming/examples/observability/obs"
 )
 
 var version = "dev" // подставляется при сборке: -ldflags "-X main.version=v1.2.3"

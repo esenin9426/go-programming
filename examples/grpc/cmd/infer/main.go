@@ -22,8 +22,8 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
 
-	inferencev1 "github.com/kortony/go-programming/examples/grpc/gen/inference/v1"
-	"github.com/kortony/go-programming/examples/grpc/inference"
+	inferencev1 "github.com/esenin9426/go-programming/examples/grpc/gen/inference/v1"
+	"github.com/esenin9426/go-programming/examples/grpc/inference"
 )
 
 func main() {

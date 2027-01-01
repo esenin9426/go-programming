@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kortony/go-programming/examples/patterns/notes/internal/note"
+	"github.com/esenin9426/go-programming/examples/patterns/notes/internal/note"
 )
 
 // brokenRepo — заглушка, которая всегда возвращает ошибку. Чтобы её

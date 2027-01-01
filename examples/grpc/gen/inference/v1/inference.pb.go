@@ -654,8 +654,8 @@ const file_inference_v1_inference_proto_rawDesc = "" +
 	"\bComplete\x12\x1d.inference.v1.CompleteRequest\x1a\x1e.inference.v1.CompleteResponse\x12]\n" +
 	"\x0eStreamComplete\x12#.inference.v1.StreamCompleteRequest\x1a$.inference.v1.StreamCompleteResponse0\x01\x12]\n" +
 	"\x0eIndexDocuments\x12#.inference.v1.IndexDocumentsRequest\x1a$.inference.v1.IndexDocumentsResponse(\x01\x12A\n" +
-	"\x04Chat\x12\x19.inference.v1.ChatRequest\x1a\x1a.inference.v1.ChatResponse(\x010\x01B\xc1\x01\n" +
-	"\x10com.inference.v1B\x0eInferenceProtoP\x01ZLgithub.com/kortony/go-programming/examples/grpc/gen/inference/v1;inferencev1\xa2\x02\x03IXX\xaa\x02\fInference.V1\xca\x02\fInference\\V1\xe2\x02\x18Inference\\V1\\GPBMetadata\xea\x02\rInference::V1b\x06proto3"
+	"\x04Chat\x12\x19.inference.v1.ChatRequest\x1a\x1a.inference.v1.ChatResponse(\x010\x01B\xc4\x01\n" +
+	"\x10com.inference.v1B\x0eInferenceProtoP\x01ZOgithub.com/esenin9426/go-programming/examples/grpc/gen/inference/v1;inferencev1\xa2\x02\x03IXX\xaa\x02\fInference.V1\xca\x02\fInference\\V1\xe2\x02\x18Inference\\V1\\GPBMetadata\xea\x02\rInference::V1b\x06proto3"
 
 var (
 	file_inference_v1_inference_proto_rawDescOnce sync.Once

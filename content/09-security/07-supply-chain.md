@@ -103,7 +103,7 @@ go version -m ./askd
 
 ```text
 ./askd: go1.27.3
-	path	github.com/kortony/go-programming/examples/observability/cmd/askd
+	path	github.com/esenin9426/go-programming/examples/observability/cmd/askd
 	dep	github.com/prometheus/client_golang	v1.25.0	h1:...
 	dep	google.golang.org/grpc	v1.86.0	h1:...
 	build	CGO_ENABLED=1

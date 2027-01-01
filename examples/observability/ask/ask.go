@@ -19,7 +19,7 @@ import (
 	grpccodes "google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/kortony/go-programming/examples/observability/obs"
+	"github.com/esenin9426/go-programming/examples/observability/obs"
 )
 
 // Answer — ответ модели с расходом токенов.
@@ -47,7 +47,7 @@ type Service struct {
 	Log       *slog.Logger
 }
 
-const tracerName = "github.com/kortony/go-programming/examples/observability/ask"
+const tracerName = "github.com/esenin9426/go-programming/examples/observability/ask"
 
 // Register добавляет маршруты сервиса.
 func (s *Service) Register(mux *http.ServeMux) {

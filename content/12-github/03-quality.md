@@ -77,9 +77,9 @@ go tool cover -html=cover.out                # раскраска кода в б
 
 ```text
 $ go run ./cmd/covergate -min 45 -top 3 cover.out
-   0.0%  github.com/kortony/go-programming/cmd/check
-   0.0%  github.com/kortony/go-programming/cmd/site
-   0.0%  github.com/kortony/go-programming/examples/ai/agent
+   0.0%  github.com/esenin9426/go-programming/cmd/check
+   0.0%  github.com/esenin9426/go-programming/cmd/site
+   0.0%  github.com/esenin9426/go-programming/examples/ai/agent
 итого: 49.4% (1329 из 2690 операторов), порог 45.0%
 ```
 

@@ -17,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kortony/go-programming/examples/ai/llm"
-	"github.com/kortony/go-programming/problems/ai/tooldispatch"
+	"github.com/esenin9426/go-programming/examples/ai/llm"
+	"github.com/esenin9426/go-programming/problems/ai/tooldispatch"
 )
 
 type calcIn struct {

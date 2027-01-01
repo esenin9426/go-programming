@@ -1,3 +1,3 @@
-module github.com/kortony/go-programming/exercises
+module github.com/esenin9426/go-programming/exercises
 
 go 1.27

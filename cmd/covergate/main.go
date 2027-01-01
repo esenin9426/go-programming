@@ -14,7 +14,7 @@ import (
 	"os"
 	"slices"
 
-	"github.com/kortony/go-programming/problems/github/covergate"
+	"github.com/esenin9426/go-programming/problems/github/covergate"
 )
 
 func main() {

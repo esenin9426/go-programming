@@ -16,7 +16,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/kortony/go-programming/examples/ai/llm"
+	"github.com/esenin9426/go-programming/examples/ai/llm"
 )
 
 func main() {

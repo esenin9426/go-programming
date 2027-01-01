@@ -12,9 +12,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/kortony/go-programming/problems/devops/health"
-	"github.com/kortony/go-programming/problems/devops/shutdown"
-	"github.com/kortony/go-programming/problems/libraries/shortenerhttp"
+	"github.com/esenin9426/go-programming/problems/devops/health"
+	"github.com/esenin9426/go-programming/problems/devops/shutdown"
+	"github.com/esenin9426/go-programming/problems/libraries/shortenerhttp"
 )
 
 func getenv(key, def string) string {

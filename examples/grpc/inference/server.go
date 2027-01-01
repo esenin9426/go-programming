@@ -12,7 +12,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	inferencev1 "github.com/kortony/go-programming/examples/grpc/gen/inference/v1"
+	inferencev1 "github.com/esenin9426/go-programming/examples/grpc/gen/inference/v1"
 )
 
 const (

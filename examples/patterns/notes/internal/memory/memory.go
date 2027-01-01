@@ -8,7 +8,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/kortony/go-programming/examples/patterns/notes/internal/note"
+	"github.com/esenin9426/go-programming/examples/patterns/notes/internal/note"
 )
 
 type Store struct {
