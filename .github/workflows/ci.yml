@@ -4,7 +4,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master] # в репозитории курса основная ветка — master
   pull_request:
   workflow_dispatch: # кнопка «Run workflow» во вкладке Actions
 
